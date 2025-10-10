@@ -11,17 +11,27 @@ java {
     }
 }
 
-dependencies{
-  implementation("org.springframework.boot:spring-boot-starter-web")
-  implementation("org.springframework.boot:spring-boot-starter-validation")
-  implementation("org.springframework.boot:spring-boot-starter-actuator")
-  implementation("org.springframework.boot:spring-boot-starter-data-jdbc")
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-validation")
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
 
-  runtimeOnly("org.postgresql:postgresql:42.7.4")
-  implementation("org.flywaydb:flyway-core:10.17.0")
-  implementation("org.flywaydb:flyway-database-postgresql:10.17.0")
+    // Spring Data JPA and Spring Data JDBC
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    implementation("org.springframework.data:spring-data-jdbc")
 
-  testImplementation("org.springframework.boot:spring-boot-starter-test")
+    compileOnly("org.projectlombok:lombok:1.18.32")
+    annotationProcessor("org.projectlombok:lombok:1.18.32")
+
+    implementation("org.postgresql:postgresql:42.7.4")
+    implementation("org.flywaydb:flyway-core:10.17.0")
+    implementation("org.flywaydb:flyway-database-postgresql:10.17.0")
+
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+
+    // Testcontainers
+    testImplementation("org.testcontainers:junit-jupiter:1.20.2")
+    testImplementation("org.testcontainers:postgresql:1.20.2")
 }
 
 tasks.test {
