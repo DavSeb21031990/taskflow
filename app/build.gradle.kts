@@ -32,6 +32,7 @@ dependencies {
     // Testcontainers
     testImplementation("org.testcontainers:junit-jupiter:1.20.2")
     testImplementation("org.testcontainers:postgresql:1.20.2")
+    testImplementation("org.mockito:mockito-core:5.14.1")
 }
 
 tasks.test {
