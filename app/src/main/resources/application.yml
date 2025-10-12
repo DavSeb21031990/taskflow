@@ -4,6 +4,10 @@ spring:
   flyway:
     enabled: true
 
+  messages:
+    basename: messages
+    encoding: UTF-8
+
 management:
   endpoints:
     web:

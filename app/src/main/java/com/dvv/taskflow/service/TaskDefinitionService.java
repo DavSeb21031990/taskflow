@@ -1,5 +1,6 @@
 package com.dvv.taskflow.service;
 
+import java.time.Instant;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -26,6 +27,11 @@ public class TaskDefinitionService {
         }
 
         validateDefinition(def);
+
+        if (def.getCreatedAt() == null) {
+            def.setCreatedAt(Instant.now());
+        }
+
         return this.repository.save(def);
 
     }

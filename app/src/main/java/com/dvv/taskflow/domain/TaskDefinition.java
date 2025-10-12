@@ -1,10 +1,10 @@
 package com.dvv.taskflow.domain;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Table;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -12,8 +12,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-@Entity
-@Table(name = "task_definitions")
+@Table(name = "task_definition")
 public class TaskDefinition {
 
     @Id
@@ -26,6 +25,6 @@ public class TaskDefinition {
     private Integer maxRetries;
     private Integer timeoutSeconds;
     private String concurrencyGroup;
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
 }
