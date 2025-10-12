@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import com.dvv.taskflow.api.dto.ErrorResponse;
 import com.dvv.taskflow.service.exception.BusinessException;
@@ -48,6 +49,11 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.NOT_FOUND, "Not found", List.of(), ex, req);
     }
 
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ErrorResponse> onMissingStatic(NoResourceFoundException ex, HttpServletRequest req) {
+        return build(HttpStatus.NOT_FOUND, "Not found", List.of(), ex, req);
+    }
+
     @ExceptionHandler(DuplicateTaskException.class)
     public ResponseEntity<ErrorResponse> onDuplicate(DuplicateTaskException ex, HttpServletRequest req) {
         return build(HttpStatus.CONFLICT, "Conflict", List.of(), ex, req);
@@ -70,12 +76,17 @@ public class GlobalExceptionHandler {
         String client = req.getRemoteAddr();
         String message = ex.getMessage();
         ErrorResponse response = new ErrorResponse(Instant.now(), status.value(), error, message, path, details);
-        log.error("API_ERROR", Map.of(
+        Map<String, Object> context = Map.of(
                 "path", path,
                 "status", status.value(),
                 "errorType", error,
                 "message", message,
-                "client", client), ex);
+                "client", client);
+        if (status.is5xxServerError()) {
+            log.error("API_ERROR", context, ex);
+        } else {
+            log.warn("API_WARNING", context);
+        }
         return ResponseEntity.status(status).body(response);
     }
 

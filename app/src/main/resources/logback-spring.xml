@@ -1,21 +1,52 @@
 <configuration>
-    <appender name="JSON_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
-            <providers>
-                <timestamp />
-                <version />
-                <loggerName />
-                <threadName />
-                <logLevel />
-                <message />
-                <stackTrace />
-                <mdc />
-                <arguments />
-            </providers>
-        </encoder>
-    </appender>
+  <!-- Prop para ruta de logs en VPS (puedes pasarla por -DLOG_DIR=/var/log/taskflow) -->
+  <property name="LOG_DIR" value="${LOG_DIR:-logs}"/>
+  <conversionRule conversionWord="clr" converterClass="org.springframework.boot.logging.logback.ColorConverter"/>
+  <conversionRule conversionWord="wex" converterClass="org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter"/>
+  <conversionRule conversionWord="wEx" converterClass="org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter"/>
 
+  <!-- Consola legible (colores) -->
+  <appender name="COLORED_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <!-- Nivel con color, logger abreviado y mensaje -->
+      <pattern>%d{HH:mm:ss.SSS} %clr(%-5level) %cyan(%logger{30}) - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- Archivo JSON estructurado con rotación diaria -->
+  <appender name="JSON_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${LOG_DIR}/taskflow.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_DIR}/taskflow-%d{yyyy-MM-dd}.log</fileNamePattern>
+      <maxHistory>14</maxHistory>
+    </rollingPolicy>
+    <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+      <providers>
+        <timestamp/>
+        <logLevel/>
+        <threadName/>
+        <loggerName/>
+        <message/>
+        <mdc/>
+        <stackTrace/>
+      </providers>
+      <!-- Si quieres “bonito” al leer el archivo sin jq, descomenta: -->
+      <!-- <jsonGeneratorDecorator class="net.logstash.logback.decorate.PrettyPrintingJsonGeneratorDecorator"/> -->
+    </encoder>
+  </appender>
+
+  <!-- Perfil DEV: consola + archivo JSON -->
+  <springProfile name="dev">
     <root level="INFO">
-        <appender-ref ref="JSON_CONSOLE" />
+      <appender-ref ref="COLORED_CONSOLE"/>
+      <appender-ref ref="JSON_FILE"/>
     </root>
+  </springProfile>
+
+  <!-- Otros perfiles (qa/prod): solo JSON a consola/archivo si prefieres -->
+  <springProfile name="!dev">
+    <root level="INFO">
+      <appender-ref ref="JSON_FILE"/>
+    </root>
+  </springProfile>
 </configuration>
