@@ -22,3 +22,15 @@ logging:
       springframework:
         jdbc:
           core: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, loggers, prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: taskflow

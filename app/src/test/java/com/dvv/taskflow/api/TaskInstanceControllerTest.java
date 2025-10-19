@@ -45,7 +45,7 @@ public class TaskInstanceControllerTest {
         saved.setStatus(TaskStatus.PENDING);
         when(taskInstanceService.create(ArgumentMatchers.any())).thenReturn(saved);
 
-        TaskInstanceDto dto = new TaskInstanceDto(1L, payload, "idem-1", 5, "2025-10-11T15:30:00Z", "tester");
+        TaskInstanceDto dto = new TaskInstanceDto(null, 1L, payload, "idem-1", 5, null, "2025-10-11T15:30:00Z", "tester");
         mvc.perform(post("/api/v1/tasks/instances")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(dto)))
@@ -59,7 +59,7 @@ public class TaskInstanceControllerTest {
     @Test
     void validaPayloadYDefinition_badRequest() throws Exception {
         ObjectNode payload = null;
-        TaskInstanceDto dto = new TaskInstanceDto(null, payload, null, null, null, null);
+        TaskInstanceDto dto = new TaskInstanceDto(null, null, payload, null, null, null, null, null);
 
         mvc.perform(post("/api/v1/tasks/instances")
                 .contentType(MediaType.APPLICATION_JSON)
